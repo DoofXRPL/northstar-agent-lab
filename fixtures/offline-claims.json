@@ -1,0 +1,23 @@
+{
+  "_note": "Canned specialist output for offline runs. This is STUB text, not model output and not verified subject-matter fact. It exists so the orchestration, scope, and synthesis mechanics can be exercised on a laptop with no API keys.",
+  "research-analyst": [
+    {
+      "text": "[stub] Vendor documentation for the major cloud providers describes plaintext .env files as a development-only convenience and points to managed secret stores for anything beyond a local machine.",
+      "certainty": "moderate"
+    },
+    {
+      "text": "[stub] Published incident write-ups involving leaked credentials commonly cite committed or synced dotfiles as the exposure path, though this stub did not retrieve or verify a specific incident.",
+      "certainty": "low"
+    }
+  ],
+  "risk-reviewer": [
+    {
+      "text": "[stub] A plaintext .env on a developer laptop widens the blast radius of laptop loss or malware, because the file is readable by any process running as that user.",
+      "certainty": "moderate"
+    },
+    {
+      "text": "[stub] The failure mode is silent: there is no revocation signal when the file is copied, so exposure may persist until the key is rotated on an unrelated schedule.",
+      "certainty": "low"
+    }
+  ]
+}
