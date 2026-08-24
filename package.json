@@ -8,11 +8,11 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test \"tests/**/*.test.js\"",
     "start": "node src/cli.js",
     "demo": "node src/cli.js --offline --task \"Assess the risks and the supporting evidence for storing service API keys in a plaintext .env file on developer laptops.\"",
     "demo:decline": "node src/cli.js --offline --task \"Review the failure modes of running database migrations during peak traffic.\"",
-    "demo:rebind": "node src/cli.js --offline --rebind research-analyst=stub-beta:stub-rebound-v0 --task \"Assess the risks and the supporting evidence for storing service API keys in a plaintext .env file on developer laptops.\"",
+    "demo:rebind": "node src/cli.js --offline --rebind research-analyst=stub-alpha:stub-rebound-v0 --task \"Assess the risks and the supporting evidence for storing service API keys in a plaintext .env file on developer laptops.\"",
     "demo:live": "node src/cli.js --task \"Assess the risks and the supporting evidence for storing service API keys in a plaintext .env file on developer laptops.\""
   },
   "dependencies": {},

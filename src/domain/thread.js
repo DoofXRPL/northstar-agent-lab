@@ -120,7 +120,7 @@ export class TaskThread {
         turnIds: Object.freeze([...(input.cites?.turnIds ?? [])]),
         claimIds: Object.freeze([...(input.cites?.claimIds ?? [])]),
       }),
-      meta: Object.freeze({ ...(input.meta ?? {}) }),
+      meta: deepFreeze(structuredClone(input.meta ?? {})),
       contentHash: '',
     };
 
@@ -166,6 +166,15 @@ export class TaskThread {
   }
 }
 
+/** @param {any} value */
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const key of Object.keys(value)) deepFreeze(value[key]);
+  }
+  return value;
+}
+
 /**
  * Stable content hash over everything that makes a turn what it is.
  * @param {import('./types.js').Turn} turn
@@ -182,6 +191,7 @@ export function hashTurn(turn) {
     turn.text,
     turn.claims.map((c) => [c.id, c.text, c.certainty]),
     [[...turn.cites.turnIds], [...turn.cites.claimIds]],
+    turn.meta,
   ]);
   return createHash('sha256').update(canonical).digest('hex');
 }

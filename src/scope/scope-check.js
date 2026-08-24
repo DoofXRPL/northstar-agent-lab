@@ -22,8 +22,9 @@ function termPattern(term) {
   const cleaned = String(term).trim().toLowerCase();
   const parts = cleaned.split(/\s+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const body = parts.join('[\\s-]+');
-  const suffix = parts.length === 1 ? '(?:s|es|ed|ing)?' : '';
-  return new RegExp(`(?<![\\w-])${body}${suffix}(?![\\w-])`, 'i');
+  // A short inflectional suffix on the final word, so "migration" matches
+  // "migrations" and "failure mode" matches "failure modes".
+  return new RegExp(`(?<![\\w-])${body}(?:s|es|ed|ing)?(?![\\w-])`, 'i');
 }
 
 /**
