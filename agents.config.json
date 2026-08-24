@@ -1,0 +1,70 @@
+{
+  "coordinator": {
+    "roleId": "coordinator",
+    "roleLabel": "Coordinator",
+    "synthesisMode": "deterministic",
+    "selectorBinding": { "providerId": "stub-alpha", "model": "stub-selector-v0" }
+  },
+  "specialists": [
+    {
+      "roleId": "research-analyst",
+      "roleLabel": "Research Analyst",
+      "instructions": "Report what the evidence supports about the task: prior work, documentation, comparisons, and how well established each point is. Mark anything you did not verify as low certainty.",
+      "authorityNotes": [
+        "May report evidence and characterise how well supported it is.",
+        "May not decide what the team should do, and may not make product, budget, or deployment calls."
+      ],
+      "scope": {
+        "statement": "Evidence, prior work, sources, comparisons, and factual grounding for the task.",
+        "inScopeTerms": [
+          "research", "evidence", "study", "source", "literature", "prior art", "precedent", "benchmark",
+          "data", "compare", "comparison", "tradeoff", "trade-off", "survey", "documentation", "docs",
+          "specification", "standard", "paper", "analysis", "analyse", "analyze", "investigate", "finding",
+          "fact", "accuracy", "citation", "state of the art", "known"
+        ],
+        "outOfScopeTerms": [
+          "tagline", "logo", "brand colour", "brand color", "pricing page", "copywriting", "marketing campaign",
+          "hiring", "salary", "legal advice", "medical advice", "diagnosis", "investment advice"
+        ],
+        "minInScopeMatches": 1
+      },
+      "binding": {
+        "providerId": "openai",
+        "model": "gpt-4o-mini",
+        "apiKeyEnv": "OPENAI_API_KEY",
+        "temperature": 0.2
+      },
+      "offlineBinding": { "providerId": "stub-alpha", "model": "stub-analyst-v0" }
+    },
+    {
+      "roleId": "risk-reviewer",
+      "roleLabel": "Risk Reviewer",
+      "instructions": "Report the failure modes, exposure, and mitigations relevant to the task. Say plainly which risks you are asserting and which you are only flagging as possible.",
+      "authorityNotes": [
+        "May identify risks, failure modes, and mitigations.",
+        "May not sign off on a decision, accept a risk on the team's behalf, or authorise a change."
+      ],
+      "scope": {
+        "statement": "Failure modes, exposure, security and safety risk, and mitigations for the task.",
+        "inScopeTerms": [
+          "risk", "failure", "fail", "outage", "incident", "security", "secure", "vulnerability", "threat",
+          "attack", "safety", "unsafe", "mitigation", "mitigate", "rollback", "downtime", "compliance",
+          "privacy", "abuse", "misuse", "blast radius", "exposure", "leak", "breach", "migration", "rollout",
+          "deployment", "credential", "secret", "backup", "recovery"
+        ],
+        "outOfScopeTerms": [
+          "tagline", "logo", "brand colour", "brand color", "pricing page", "copywriting", "marketing campaign",
+          "hiring", "salary", "legal advice", "medical advice", "diagnosis", "investment advice"
+        ],
+        "minInScopeMatches": 1
+      },
+      "binding": {
+        "providerId": "anthropic",
+        "model": "claude-3-5-sonnet-latest",
+        "apiKeyEnv": "ANTHROPIC_API_KEY",
+        "temperature": 0.2
+      },
+      "offlineBinding": { "providerId": "stub-beta", "model": "stub-risk-v0" }
+    }
+  ]
+}
